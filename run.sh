@@ -151,3 +151,11 @@ if [ "${PULSE_RENDER:-1}" = "1" ] && [ "${1:-}" != "--no-render" ] && [ "${2:-}"
 else
   echo "run: renders skipped (--no-render)"
 fi
+
+# WHAT WAS PUBLISHED (the library's row 1094): the log of switches, read from the asset
+# store's records and kept nowhere else. It stands beside the renders and waits for none of
+# them; a library pin from before it, or a store that does not answer, costs this page alone.
+if [ -f library/tools/published.py ]; then
+  mkdir -p "$OUT/site"
+  python3 library/tools/published.py --days 7 --html "$OUT/site/published.html" || echo "run: what was published could not be read; the pulse's page stands"
+fi
