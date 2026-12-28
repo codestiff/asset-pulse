@@ -21,3 +21,7 @@ esac
 command -v xvfb-run >/dev/null 2>&1 || { command -v apt-get >/dev/null 2>&1 && (apt-get install -y -q xvfb >/dev/null 2>&1 || sudo apt-get install -y -q xvfb >/dev/null 2>&1 || echo "xvfb: install it (the sheet needs a virtual display)"); }
 python3 -c "import PIL" 2>/dev/null || pip install -q pillow 2>/dev/null || pip3 install -q pillow 2>/dev/null || echo "pillow: install it (the sheet needs it)"
 cd "$ROOT" && tools/sync-library.sh
+# The Godot the library pins, by its own setup (the line above installs only a
+# first Godot). It exits non-zero where its pinned maths runtime cannot be
+# fetched; only recorded hashes need that, so the run goes on.
+"$ROOT/library/tools/setup.sh" || echo "library setup: incomplete (see above); the renders do not need the pinned maths runtime"

@@ -57,17 +57,21 @@ PIN="$(sed -n 's/^commit=//p' library.lock)"
 SCORECARD="library/tools/scorecard.py"
 [ -f "$SCORECARD" ] || SCORECARD="library/fable-plans/notes/scorecard-prototype.py"
 ( cd library && python3 "../$SCORECARD" ) > "$OUT/scorecard.txt" || fail_row "scorecard"
-TOTALS="$( cd library && python3 "../$SCORECARD" --json )" || fail_row "scorecard-json"
-ROW="$(python3 - "$DATE" "$PIN" "$TOTALS" <<'PY'
+# Through a file: the JSON holds every subject's rows, and past 128 KB one
+# argument is more than the system passes ("Argument list too long").
+( cd library && python3 "../$SCORECARD" --json ) > "$OUT/scorecard.json" || fail_row "scorecard-json"
+ROW="$(python3 - "$DATE" "$PIN" "$OUT/scorecard.json" <<'PY'
 import json, sys
-d, pin, raw = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
+d, pin, raw = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
 # tools/scorecard.py (the library's, since 2026-10-03) nests its totals beside
 # the per-subject rows; the prototype printed them flat. The names are its own.
 t = raw.get("totals", raw)
 pick = lambda *ks: next(t[k] for k in ks if k in t)
 print(",".join(str(x) for x in [d, pin, "ok", pick("subjects"), pick("bands"), pick("covered_hand"),
       pick("covered_library", "covered_derived"), pick("uncovered"), pick("fully"),
-      pick("fully_from_rung0", "fully_rung0_only"), pick("src_over")]))
+      pick("fully_from_rung0", "fully_rung0_only"),
+      # retired by the library (no longer scored): empty, never made up here
+      t.get("src_over", "")]))
 PY
 )" || fail_row "row"
 # One row per date: a re-run on the same day replaces the day's row.
