@@ -300,7 +300,10 @@ def catalog_entries(bake):
             target_key = target_gid.replace("/", "-") + ("-" + tag if tag else "")
             entries[target_key] = {"key": target_key, "generator": target_gid, "rungs": []}
     entries.update((e["key"], e) for e in bake.get("entries", []))
-    return sorted(entries.values(), key=lambda e: e["key"])
+    kept = sorted(entries.values(), key=lambda e: e["key"])
+    # A SUBJECT CITING A PRIVATE PLATE IS NEVER PUBLISHED (the library's row
+    # 115): its card says `catalog = false`, computed from its citations.
+    return [e for e in kept if committed(e.get("generator", e["key"]))[1].get("catalog") is not False]
 
 
 def scorecard_rows():

@@ -19,6 +19,10 @@ GitHub Actions no longer starts and there is no scheduled task, so a day with no
 The public catalog on GitHub Pages is not updated by this session: its header names the library pin it was last built from.
 `tools/publish.sh` deploys nothing until `EDGE_ZONE` and `CATALOG_PUBLIC_BASE` are set (the report's `publish:` line says so).
 
+**Publishing, as it stood on 2026-12-29:** nothing from this session is published, and `daily.sh` sets neither value.
+The session's permission check refused the run of `tools/publish.sh` with them set. No Access application was found covering `pulse.optilyr.com`, which the script refuses without.
+The script also uploads every object on every run, not only what changed.
+
     ./daily.sh                        THE DAILY RUN: everything below, then commit,
                                       push and print a report -- what a session runs
 
