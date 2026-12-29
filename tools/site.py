@@ -77,10 +77,10 @@ def band_table(bands):
         d = b.get("derived", {})
         m = b["cost"] / b["ceiling"] if b.get("ceiling") else None
         dm = d["cost"] / b["ceiling"] if d.get("cost") is not None and b.get("ceiling") else None
-        rows.append("<tr><td>%d</td><td>%.2f</td><td>r%d %s</td><td>%d</td><td class=%s>%s</td><td>%.2f</td>"
+        rows.append("<tr><td>%d</td><td>%.2f</td><td>r%d %s</td><td>%d</td><td class=%s>%s</td><td>%s</td>"
                     "<td>%s</td><td>%s</td><td class=%s>%s</td><td>%s</td><td>%s</td></tr>" % (
                         b["band"], b["from_m"], b["rung"], html.escape(b["how"]), b["cost"], tone(m), fmt(m, "%.2fx"),
-                        b["error_px"], html.escape(d.get("verdict", "")), fmt(d.get("cost")), tone(dm),
+                        fmt(b.get("error_px"), "%.2f"), html.escape(d.get("verdict", "")), fmt(d.get("cost")), tone(dm),
                         fmt(dm, "%.2fx"), fmt(d.get("error_px"), "%.2f"), fmt(b.get("saved"))))
     return "<div class=wrap><table>%s</table></div>" % "".join(rows)
 
