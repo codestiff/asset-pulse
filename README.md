@@ -13,6 +13,12 @@ plan it executes is the library's
 
 ## Run
 
+**Who runs it:** since 2026-12-28 a Claude fleet session owns the pulse; the fleet's principal calls it once a day and it runs `./daily.sh`.
+GitHub Actions no longer starts and there is no scheduled task, so a day with no call is a day with no run.
+**A day behind:** the last row of `history.csv` on `main` is dated before today (UTC), or its status reads `failed:<step>`.
+The public catalog on GitHub Pages is not updated by this session: its header names the library pin it was last built from.
+`tools/publish.sh` deploys nothing until `EDGE_ZONE` and `CATALOG_PUBLIC_BASE` are set (the report's `publish:` line says so).
+
     ./daily.sh                        THE DAILY RUN: everything below, then commit,
                                       push and print a report -- what a session runs
 
