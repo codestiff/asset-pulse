@@ -9,4 +9,4 @@
 # committed tables, every generator's cards), so the sync is a git checkout of
 # the pinned commit under library/ (gitignored), never a copy of runtime paths.
 repo=codestiff/asset-generators
-commit=b2db9b1cc72516eb78a6e37f3b9c71ea615fa02b
+commit=3cddf9906740efda3607ae9d4b6960c14953e0d9
